@@ -4,11 +4,12 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const name = "Vexhar the Dawnless";
+const name = "Vexhar the Dawnless".trim();
 
 // The scorer only accepts 1–60 characters; fail loudly rather than
-// submitting an invalid entry.
-if (name.length < 1 || name.length > 60) {
+// submitting an invalid entry. Count the file as the scorer sees it:
+// the name plus its trailing newline must stay inside the limit.
+if (name.length < 1 || name.length + 1 > 60) {
   throw new Error(`boss name is ${name.length} characters, must be 1-60`);
 }
 
